@@ -1,4 +1,18 @@
 <template>
+  <div class="container my-5">
+    <form class="card card-body d-flex flex-column gap-3 text-center" @submit.prevent="fetchWeatherData">
+      <label for="city">City</label>
+      <input type="text" id="city" class="form-control form-control-lg" placeholder="Enter city name" v-model="city" />  
+      <small>Enter city name and get weather updates</small>
+      <button type="submit" class="btn btn-primary btn-lg">Get Weather</button>
+    </form>
+  </div>
+  <div class="container">
+    <h1 class="text-center mb-4">
+      <i class="bi bi-cloud-sun-fill me-2"></i>
+      Weather Forecast
+    </h1>
+    <hr>
   <div class="weather-widget my-5">
     <!-- Loading State -->
     <div v-if="loading" class="text-center p-4">
@@ -159,6 +173,9 @@
       </div>
     </div>
   </div>
+  </div>
+
+  
 </template>
 
 <script>
@@ -166,6 +183,7 @@ export default {
   name: 'WeatherWidget',
   data() {
     return {
+      city: '',
       weatherData: null,
       loading: false,
       error: false
@@ -196,7 +214,7 @@ export default {
       this.error = false;
 
       try {
-        const response = await fetch('https://wttr.in/?format=j1');
+        const response = await fetch(`https://wttr.in/${this.city}?format=j1`);
         if (!response.ok) {
           throw new Error('Failed to fetch weather data');
         }
@@ -296,8 +314,6 @@ export default {
 
 <style scoped>
 .weather-widget {
-  max-width: 1200px;
-  margin: 0 auto;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
